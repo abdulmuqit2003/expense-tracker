@@ -227,21 +227,21 @@ Add the following images to a folder named `screenshots` in the root directory:
 
 ### Application Dashboard
 
-![SpendWise Dashboard](screenshots/dashboard.png)
+![SpendWise Dashboard]("C:\Users\HP\Pictures\Screenshots\Screenshot 2026-12-13 063619.png")
 
 ### MongoDB Atlas Database
 
-![MongoDB Atlas Records](screenshots/mongodb-records.png)
+![MongoDB Atlas Records]("C:\Users\HP\Pictures\Screenshots\Screenshot 2026-12-13 063905.png")
 
 ### API Testing
 
-![API Testing](screenshots/api-testing.png)
+![API Testing]("C:\Users\HP\Pictures\Screenshots\Screenshot 2026-12-13 064639.png")
 
 ### Code0 AI Assistance
 
-![Code0 Interaction](screenshots/code0-interaction.png)
+![Code0 Interaction]("C:\Users\HP\Pictures\Screenshots\Screenshot 2026-12-13 064327.png";"C:\Users\HP\Pictures\Screenshots\Screenshot 2026-12-13 064200.png";"C:\Users\HP\Pictures\Screenshots\Screenshot 2026-12-13 065034.png";"C:\Users\HP\Pictures\Screenshots\Screenshot 2026-12-13 064957.png";"C:\Users\HP\Pictures\Screenshots\Screenshot 2026-12-13 064925.png")
 
-**Demonstration Video:** Add your demonstration video link here if available.
+
 
 ## 11. AI Development Experience – Code0
 
@@ -254,21 +254,15 @@ I used AI assistance as a supporting tool, while reviewing and testing the imple
 ### Specific Tasks Performed Using Code0
 
 1. **Frontend Code Analysis:** Used Code0 to analyse the React frontend, understand the component structure, state management and expense-related operations.
-2. **Backend Code Review:** [Add details after performing this task using Code0.]
-3. **API Testing Suggestions:** [Add details after performing this task using Code0.]
-4. **Validation and Error Handling Review:** [Add details after performing this task using Code0.]
+2. **Backend Code Review:** The backend contract matches the existing expense fields. I’ll keep the same component and layout, add API-only state handling, and expose the category totals within the existing dashboard without changing backend code.
+3. **API Testing Suggestions:** Live GET/POST/DELETE and persistence were not verified: the approved command list allows only build and lint, not starting the backend or making HTTP requests.
+4. **Validation and Error Handling Review:** The API must be running and connected to MongoDB for frontend requests to succeed;
+Browser/CORS requests require the backend's existing CORS middleware.
 
 The AI suggestions were treated as guidance. I reviewed the implementation and manually tested the application's functionality.
 
-## 12. Future Enhancements
 
-- Add an edit expense option to the frontend.
-- Add expense filtering by date and category.
-- Introduce monthly expense reports.
-- Implement user authentication.
-- Add charts and visual reports for spending analysis.
-
-## 13. Conclusion
+## 12. Conclusion
 
 SpendWise demonstrates the development of a full-stack web application using React.js, Node.js, Express.js and MongoDB Atlas.
 
