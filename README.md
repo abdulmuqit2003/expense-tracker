@@ -227,19 +227,28 @@ Add the following images to a folder named `screenshots` in the root directory:
 
 ### Application Dashboard
 
-![SpendWise Dashboard]("C:\Users\HP\Pictures\Screenshots\Screenshot 2026-12-13 063619.png")
+<img width="571" height="646" alt="Screenshot 2026-12-13 063619" src="https://github.com/user-attachments/assets/7be97271-ef08-4fba-ba8d-199fe55da6e1" />
+
 
 ### MongoDB Atlas Database
+<img width="1343" height="609" alt="Screenshot 2026-12-13 063905" src="https://github.com/user-attachments/assets/0a13ba9f-ddc9-4c01-95ff-afa1e6a08ab9" />
 
-![MongoDB Atlas Records]("C:\Users\HP\Pictures\Screenshots\Screenshot 2026-12-13 063905.png")
+
 
 ### API Testing
+<img width="904" height="650" alt="Screenshot 2026-12-13 064639" src="https://github.com/user-attachments/assets/bf57a53b-102b-4d3d-a754-0bb14c7adac0" />
 
-![API Testing]("C:\Users\HP\Pictures\Screenshots\Screenshot 2026-12-13 064639.png")
+
 
 ### Code0 AI Assistance
+<img width="810" height="256" alt="image" src="https://github.com/user-attachments/assets/e1e7b87e-501e-4676-9809-3891296cf120" />
+<img width="825" height="453" alt="image" src="https://github.com/user-attachments/assets/538b4a65-55d0-4ed9-9bd0-f8d80a826b49" />
+<img width="825" height="453" alt="image" src="https://github.com/user-attachments/assets/c8267ff8-c463-49f9-b8fe-b9c1e5d21ba2" />
 
-![Code0 Interaction]("C:\Users\HP\Pictures\Screenshots\Screenshot 2026-12-13 064327.png";"C:\Users\HP\Pictures\Screenshots\Screenshot 2026-12-13 064200.png";"C:\Users\HP\Pictures\Screenshots\Screenshot 2026-12-13 065034.png";"C:\Users\HP\Pictures\Screenshots\Screenshot 2026-12-13 064957.png";"C:\Users\HP\Pictures\Screenshots\Screenshot 2026-12-13 064925.png")
+<img width="811" height="447" alt="image" src="https://github.com/user-attachments/assets/db30312e-d164-4714-9f5e-445e74c385fd" />
+
+
+
 
 
 
