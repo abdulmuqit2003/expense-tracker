@@ -4,52 +4,86 @@ A full-stack Expense Tracker application built using the MERN stack (MongoDB, Ex
 
 ## 1. Project Overview
 
-SpendWise is a personal expense management application that allows users to record, view and manage their daily expenses. It provides a dashboard to monitor spending and view expense summaries by category.
+SpendWise is a personal expense management application that helps users record, view and manage their daily expenses.
 
-The application uses MongoDB Atlas to store expense records permanently.
+The application provides a dashboard to monitor spending, view total expenses, calculate average expenses and understand spending across different categories.
 
-## 2. Technologies Used
+It uses MongoDB Atlas to store expense records so that data remains available even after refreshing or reopening the application.
 
-**Frontend**
-- React.js
-- JavaScript
-- HTML5
-- CSS3
-- Fetch API
+## 2. Features and Functionality
 
-**Backend**
-- Node.js
-- Express.js
-- REST API
-
-**Database**
-- MongoDB Atlas
-- Mongoose
-
-## 3. Features
-
-- Add new expenses with title, amount and category.
+- Add new expenses with a title, amount and category.
 - View all saved expenses.
 - Delete existing expenses.
 - Display total expenses.
-- Display transaction count.
-- Calculate average expense.
-- Display expenses grouped by category.
-- Store expense records in MongoDB Atlas.
+- Display the total number of transactions.
+- Calculate the average expense.
+- View expenses grouped by category.
+- Store expense records permanently in MongoDB Atlas.
+- Retrieve saved expenses when the application loads.
 - Validate expense details before submission.
-- Retrieve saved expenses from the database when the application loads.
+- REST API support for creating, retrieving, updating and deleting expenses.
 
-## 4. Project Structure
+## 3. Technologies Used
+
+| Component | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript, HTML5, CSS3 |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas |
+| ODM | Mongoose |
+| API | REST API, Fetch API |
+| Development Tools | Visual Studio Code, Git, GitHub |
+| AI Development Tool | Code0 VS Code Extension |
+
+## 4. Application Architecture
+
+SpendWise follows a client-server architecture.
+
+1. **Frontend:** The React application provides the user interface and allows users to add, view and delete expenses.
+2. **Backend:** The Express.js server receives API requests from the frontend and processes them.
+3. **Database:** MongoDB Atlas stores expense records, while Mongoose manages the database schema and operations.
+
+### Application Flow
+
+```text
+       User
+        |
+        v
+ React Frontend
+        |
+        | HTTP Requests
+        v
+ Express.js REST API
+        |
+        v
+ Mongoose
+        |
+        v
+ MongoDB Atlas
+        |
+        v
+ Stored Expense Data
+        |
+        v
+ React Dashboard
+```
+
+## 5. Project Structure
 
 ```text
 expense-tracker/
 │
 ├── frontend/
+│   ├── public/
 │   ├── src/
+│   │   ├── assets/
 │   │   ├── App.jsx
 │   │   ├── App.css
+│   │   ├── index.css
 │   │   └── main.jsx
-│   └── package.json
+│   ├── package.json
+│   └── vite.config.js
 │
 ├── backend/
 │   ├── models/
@@ -57,52 +91,57 @@ expense-tracker/
 │   ├── routes/
 │   │   └── expenseRoutes.js
 │   ├── server.js
-│   ├── .env
 │   └── package.json
 │
+├── .gitignore
 └── README.md
 ```
 
-## 5. Installation and Setup
+## 6. Installation and Setup
 
 ### Prerequisites
-- Node.js and npm
-- MongoDB Atlas account
-- Visual Studio Code
 
-### Step 1: Clone or download the project
+- Node.js and npm installed.
+- MongoDB Atlas account.
+- Visual Studio Code.
+- Git.
 
-Open the project directory in Visual Studio Code.
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/abdulmuqit2003/expense-tracker.git
+cd expense-tracker
+```
 
 ### Step 2: Configure the backend
-
-Open the backend directory:
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file inside the backend folder:
+Create a `.env` file inside the backend directory:
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 ```
 
-Replace the placeholder with your MongoDB Atlas connection string. Do not share or commit your credentials.
+Replace the placeholder with your MongoDB Atlas connection string.
 
-### Step 3: Start the backend
+**Important:** Never upload your `.env` file or database credentials to GitHub.
+
+### Step 3: Start the backend server
 
 ```bash
 npm run dev
 ```
 
-The backend runs at:
+The backend server runs at:
 
 `http://localhost:5000`
 
-### Step 4: Configure and start the frontend
+### Step 4: Install and start the frontend
 
 Open another terminal:
 
@@ -112,22 +151,26 @@ npm install
 npm run dev
 ```
 
-Open the local Vite URL displayed in the terminal, usually:
+Open the local URL displayed by Vite, usually:
 
 `http://localhost:5173`
 
-## 6. API Endpoints
+Make sure the backend is running before using the application.
 
-Base URL: `http://localhost:5000/api/expenses`
+## 7. API Endpoints
+
+Base URL:
+
+`http://127.0.0.1:5000/api/expenses`
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | / | Retrieve all expenses |
-| POST | / | Create a new expense |
-| PUT | /:id | Update an expense |
-| DELETE | /:id | Delete an expense |
+| GET | `/` | Retrieve all expenses |
+| POST | `/` | Create a new expense |
+| PUT | `/:id` | Update an existing expense |
+| DELETE | `/:id` | Delete an expense |
 
-### Example expense
+### Example POST Request
 
 ```json
 {
@@ -137,49 +180,101 @@ Base URL: `http://localhost:5000/api/expenses`
 }
 ```
 
-Supported categories:
+### Supported Categories
+
 - Food
 - Travel
 - Shopping
 - Bills
 - Other
 
-## 7. Database
+## 8. Database Design
 
-MongoDB Atlas is used for persistent data storage.
+The application uses MongoDB Atlas for persistent data storage.
 
-Database: `expenseTracker`
-
-Collection: `expenses`
+- Database: `expenseTracker`
+- Collection: `expenses`
 
 Each expense document contains:
-- `_id`
-- `title`
-- `amount`
-- `category`
-- `date`
-- `createdAt`
-- `updatedAt`
 
-## 8. Testing
+| Field | Description |
+|---|---|
+| `_id` | Unique expense identifier |
+| `title` | Expense title |
+| `amount` | Expense amount |
+| `category` | Expense category |
+| `date` | Expense date |
+| `createdAt` | Record creation timestamp |
+| `updatedAt` | Record update timestamp |
 
-The backend API was tested for the following operations:
+Mongoose is used to define the Expense schema and interact with MongoDB.
 
-- Creating an expense using POST.
-- Retrieving expenses using GET.
-- Updating an expense using PUT.
-- Deleting an expense using DELETE.
+## 9. Testing and Validation
 
-Frontend integration was also tested to verify that changes made through the application are reflected in MongoDB Atlas.
+The backend API was manually tested to verify the main CRUD operations.
 
-## 9. Future Enhancements
+- **POST:** Verified that new expense records are saved in MongoDB Atlas.
+- **GET:** Verified that saved expense records can be retrieved.
+- **PUT:** Verified that an existing expense can be updated.
+- **DELETE:** Verified that an expense can be deleted.
+- **Frontend Integration:** Verified that expenses added through the React application are stored in MongoDB Atlas and retrieved when the application loads.
 
-- Edit expense functionality in the frontend.
-- Expense filtering by date and category.
-- Monthly expense reports.
-- User authentication.
-- Data visualization and charts.
+## 10. Screenshots and Demonstration
 
-## 10. Conclusion
+Screenshots of the application and testing process are included below.
 
-SpendWise demonstrates a full-stack web application with a React frontend, Express and Node.js backend, REST API integration and MongoDB Atlas database connectivity.
+Add the following images to a folder named `screenshots` in the root directory:
+
+### Application Dashboard
+
+![SpendWise Dashboard](screenshots/dashboard.png)
+
+### MongoDB Atlas Database
+
+![MongoDB Atlas Records](screenshots/mongodb-records.png)
+
+### API Testing
+
+![API Testing](screenshots/api-testing.png)
+
+### Code0 AI Assistance
+
+![Code0 Interaction](screenshots/code0-interaction.png)
+
+**Demonstration Video:** Add your demonstration video link here if available.
+
+## 11. AI Development Experience – Code0
+
+I used the Code0 VS Code Extension as an AI development assistant during the development of SpendWise.
+
+Code0 helped me understand the existing project structure, review the frontend implementation and identify areas that could be improved.
+
+I used AI assistance as a supporting tool, while reviewing and testing the implementation to understand how the application works.
+
+### Specific Tasks Performed Using Code0
+
+1. **Frontend Code Analysis:** Used Code0 to analyse the React frontend, understand the component structure, state management and expense-related operations.
+2. **Backend Code Review:** [Add details after performing this task using Code0.]
+3. **API Testing Suggestions:** [Add details after performing this task using Code0.]
+4. **Validation and Error Handling Review:** [Add details after performing this task using Code0.]
+
+The AI suggestions were treated as guidance. I reviewed the implementation and manually tested the application's functionality.
+
+## 12. Future Enhancements
+
+- Add an edit expense option to the frontend.
+- Add expense filtering by date and category.
+- Introduce monthly expense reports.
+- Implement user authentication.
+- Add charts and visual reports for spending analysis.
+
+## 13. Conclusion
+
+SpendWise demonstrates the development of a full-stack web application using React.js, Node.js, Express.js and MongoDB Atlas.
+
+The project helped me understand frontend and backend integration, REST API development, database operations, CRUD functionality and the use of AI-assisted development tools.
+
+---
+
+**GitHub Repository:**  
+https://github.com/abdulmuqit2003/expense-tracker
